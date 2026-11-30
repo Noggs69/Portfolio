@@ -716,7 +716,7 @@
 
         <div class="hero-actions reveal d3">
           <a href="#contact" class="btn btn-ink">Contactar <svg class="ico ico-move"><use href="#i-right"/></svg></a>
-          <button class="btn btn-ghost" data-print><svg class="ico"><use href="#i-download"/></svg>Descargar CV</button>
+          <a class="btn btn-ghost" href="./cv.html?print=1" target="_blank" rel="noopener"><svg class="ico"><use href="#i-download"/></svg>Descargar CV</a>
           <span class="hero-hint no-print">o pulsa <kbd>/</kbd></span>
         </div>
 
@@ -725,7 +725,7 @@
         <div class="facts reveal d3">
           <div class="fact"><b>250+</b><span>usuarios con soporte IT</span></div>
           <div class="fact"><b>NIS2</b><span>auditorías de seguridad</span></div>
-          <div class="fact"><b>2</b><span>webs en producción</span></div>
+          <div class="fact"><b>4</b><span>webs en producción</span></div>
           <div class="fact"><b>ASIR</b><span>cursando 2.º curso</span></div>
         </div>
       </div>
@@ -795,6 +795,34 @@
               </p>
               <ul class="tags"><li>Java / JSP</li><li>JavaScript</li><li>Geoportal</li><li>Multilingüe</li></ul>
             </a>
+
+            <a class="live reveal" href="https://smashgallery.es/" target="_blank" rel="noopener">
+              <div class="live-media">
+                <img src="./img/smashgallery.jpg" alt="Web de Smash Gallery" loading="lazy" />
+                <span class="live-badge"><span class="dot"></span>En producción</span>
+              </div>
+              <div class="live-title"><h3>Smash Gallery</h3><svg class="ico"><use href="#i-arrow"/></svg></div>
+              <p class="live-url">smashgallery.es</p>
+              <p>
+                Web de un restaurante en Ontinyent: carta, carta de vinos, información de alérgenos y sistema de
+                reservas online, con versión en español e inglés.
+              </p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Reservas</li><li>Bilingüe</li></ul>
+            </a>
+
+            <a class="live reveal d1" href="https://xband-onti.pages.dev/" target="_blank" rel="noopener">
+              <div class="live-media">
+                <img src="./img/xband.jpg" alt="Web de XBAND-ONTI" loading="lazy" />
+                <span class="live-badge"><span class="dot"></span>En producción</span>
+              </div>
+              <div class="live-title"><h3>XBAND-ONTI</h3><svg class="ico"><use href="#i-arrow"/></svg></div>
+              <p class="live-url">xband-onti.pages.dev</p>
+              <p>
+                Landing de una banda de versiones pop rock (80s, 90s y 2000s) para contratar actuaciones en bodas,
+                fiestas y eventos, con galería, servicios y contacto por WhatsApp.
+              </p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Cloudflare Pages</li></ul>
+            </a>
           </div>
 
           <h3 class="h3 reveal">Repositorios públicos</h3>
@@ -829,15 +857,8 @@
             </a>
             <a class="repo reveal" href="https://github.com/Noggs69/Portfolio" target="_blank" rel="noopener">
               <span class="repo-name">Portfolio</span>
-              <span class="repo-desc">Esta web: un único HTML sin dependencias, con modo oscuro, versión imprimible como CV y una terminal.</span>
+              <span class="repo-desc">Esta web: un único HTML sin dependencias, con modo oscuro, curriculum en PDF y una terminal.</span>
               <span class="repo-stack">HTML · CSS · JS</span>
-              <span class="repo-year">2026</span>
-              <svg class="ico"><use href="#i-arrow"/></svg>
-            </a>
-            <a class="repo reveal" href="https://github.com/Noggs69/METROPOLIS" target="_blank" rel="noopener">
-              <span class="repo-name">METROPOLIS<span class="pill-wip">pronto</span></span>
-              <span class="repo-desc">Proyecto en preparación.</span>
-              <span class="repo-stack">—</span>
               <span class="repo-year">2026</span>
               <svg class="ico"><use href="#i-arrow"/></svg>
             </a>
@@ -1058,8 +1079,6 @@
       try { await navigator.clipboard.writeText(b.dataset.copy); toast('Email copiado'); }
       catch { toast(b.dataset.copy); }
     }));
-    $$('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
-
     /* ─── Terminal ───────────────────────────────────────────────────────── */
     (function terminal() {
       const modal = $('#termModal');
@@ -1128,10 +1147,11 @@ Soporte IT · Sistemas · Ciberseguridad (NIS2)`),
         proyectos: () => print(
 `<span class="t-acc">●</span> +Carksas                 <a href="https://mascarksas.com" target="_blank" rel="noopener">mascarksas.com</a> (producción)
 <span class="t-acc">●</span> Fons Europeus Ontinyent  web oficial del Ayuntamiento (producción)
+<span class="t-acc">●</span> Smash Gallery            <a href="https://smashgallery.es/" target="_blank" rel="noopener">smashgallery.es</a> (producción)
+<span class="t-acc">●</span> XBAND-ONTI              <a href="https://xband-onti.pages.dev/" target="_blank" rel="noopener">xband-onti.pages.dev</a> (producción)
   NEXUS                    e-commerce con Stripe y chat en tiempo real
   SkinDrop                 marketplace de skins CS2 con login de Steam
-  Sprint4                  despliegue LAMP en AWS EC2
-  METROPOLIS               próximamente`),
+  Sprint4                  despliegue LAMP en AWS EC2`),
 
         experiencia: () => print(
 `<span class="t-acc">●</span> 2026  Prácticas ASIR · Ciberseguridad — Imasd Robotics
@@ -1149,7 +1169,7 @@ Soporte IT · Sistemas · Ciberseguridad (NIS2)`),
 <span class="t-acc">tel</span>     <a href="tel:+34663736905">+34 663 736 905</a>
 <span class="t-acc">github</span>  <a href="https://github.com/Noggs69" target="_blank" rel="noopener">github.com/Noggs69</a>`),
 
-        cv: () => { print('Generando CV...'); setTimeout(() => { close(); window.print(); }, 400); },
+        cv: () => { print('Abriendo curriculum...'); setTimeout(() => { close(); window.open('./cv.html?print=1', '_blank'); }, 300); },
         tema: () => { toggleTheme(); print('Tema cambiado.'); },
         ls: () => print('sobre-mi/  proyectos/  experiencia/  formacion/  contacto/  cv.pdf'),
 

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV · Nacho Mollá · Técnico Informático</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --text: #333;
+      --muted: #666;
+      --line: #ccc;
+      --accent: #1f4d3a;
+      --soft: #f4f4f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Sans 3', Arial, Helvetica, sans-serif;
+      font-size: 10pt;
+      line-height: 1.45;
+      color: var(--text);
+      background: #e8e8e6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+
+    .toolbar button, .toolbar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font: 600 14px/1 'Source Sans 3', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .toolbar .primary { background: var(--accent); color: #fff; }
+    .toolbar .primary:hover { background: #163a2c; }
+    .toolbar .ghost { background: #fff; border-color: #ccc; color: #333; }
+    .toolbar .ghost:hover { border-color: #999; }
+    .toolbar .hint { font-size: 12px; color: #777; margin-left: 4px; }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 24px auto;
+      padding: 14mm 15mm 12mm;
+      background: #fff;
+      box-shadow: 0 8px 30px rgba(0,0,0,.12);
+    }
+
+    /* ── Cabecera ── */
+    .header {
+      display: grid;
+      grid-template-columns: 1fr 32mm;
+      gap: 14mm;
+      align-items: start;
+      padding-bottom: 4mm;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 4mm;
+    }
+
+    .name {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 22pt;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .role {
+      margin-top: 2mm;
+      font-size: 12pt;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .contact {
+      margin-top: 3mm;
+      display: grid;
+      gap: 1.2mm;
+      font-size: 9.5pt;
+      color: var(--text);
+    }
+
+    .contact a { color: inherit; text-decoration: none; }
+    .contact span { color: var(--muted); margin-right: 1.5mm; }
+
+    .photo {
+      width: 32mm;
+      height: 40mm;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--line);
+    }
+
+    /* ── Secciones ── */
+    section { margin-bottom: 3.5mm; break-inside: avoid; }
+
+    h2 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.5mm;
+      margin-bottom: 2mm;
+    }
+
+    .profile { text-align: justify; }
+
+    .item { margin-bottom: 2.5mm; }
+    .item:last-child { margin-bottom: 0; }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8mm;
+    }
+
+    .item-title {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 10.5pt;
+    }
+
+    .item-date {
+      white-space: nowrap;
+      font-size: 9pt;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .item-org {
+      font-size: 9.8pt;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0.5mm 0 1.5mm;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 4.5mm;
+    }
+
+    li { margin-bottom: 0.8mm; }
+    li::marker { color: var(--accent); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm 10mm;
+    }
+
+    .skill-block { margin-bottom: 2mm; }
+    .skill-block strong {
+      display: block;
+      color: var(--ink);
+      font-size: 9.8pt;
+      margin-bottom: 0.5mm;
+    }
+
+    .skill-block span { font-size: 9.5pt; color: var(--text); }
+
+    .langs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2mm;
+    }
+
+    .lang {
+      background: var(--soft);
+      padding: 2mm 3mm;
+      border-left: 2.5px solid var(--accent);
+    }
+
+    .lang strong { display: block; color: var(--ink); font-size: 9.8pt; }
+    .lang span { font-size: 9pt; color: var(--muted); }
+
+    .projects .item-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .projects .item-org { font-weight: 500; }
+
+    footer.cv-foot {
+      margin-top: 3mm;
+      padding-top: 2mm;
+      border-top: 1px solid var(--line);
+      font-size: 8pt;
+      color: #999;
+      text-align: center;
+    }
+
+    @media screen and (max-width: 900px) {
+      body { background: #fff; }
+      .page {
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 20px 16px 40px;
+        box-shadow: none;
+      }
+      .header { grid-template-columns: 1fr 96px; gap: 16px; }
+      .photo { width: 96px; height: 120px; }
+      .two-col, .langs { grid-template-columns: 1fr; }
+      .item-head { flex-direction: column; gap: 2px; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .page {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="primary" type="button" onclick="window.print()">Descargar / Imprimir PDF</button>
+    <a class="ghost" href="./index.html">← Volver al portfolio</a>
+    <span class="hint">En el diálogo de impresión elige «Guardar como PDF»</span>
+  </div>
+
+  <main class="page">
+    <header class="header">
+      <div>
+        <h1 class="name">Nacho Mollá</h1>
+        <p class="role">Técnico Informático · Sistemas y Ciberseguridad</p>
+        <div class="contact">
+          <div><span>Ubicación</span> Ontinyent, Valencia (España)</div>
+          <div><span>Teléfono</span> <a href="tel:+34663736905">+34 663 736 905</a></div>
+          <div><span>Email</span> <a href="mailto:nachomollag6@gmail.com">nachomollag6@gmail.com</a></div>
+          <div><span>GitHub</span> <a href="https://github.com/Noggs69">github.com/Noggs69</a></div>
+          <div><span>Web</span> <a href="https://mascarksas.com">mascarksas.com</a> · Portfolio disponible bajo demanda</div>
+        </div>
+      </div>
+      <img class="photo" src="./foto.jpg" alt="Foto de Nacho Mollá" />
+    </header>
+
+    <section>
+      <h2>Perfil profesional</h2>
+      <p class="profile">
+        Técnico Informático con experiencia práctica en soporte IT a más de 250 usuarios, administración
+        de sistemas y ciberseguridad (directiva NIS2). Capacidad de diagnóstico, resolución de incidencias
+        y securización de servicios. Actualmente cursando el CFGS de Administración de Sistemas Informáticos
+        en Red (ASIR). Persona proactiva, adaptable y con facilidad para el trabajo en equipo.
+      </p>
+    </section>
+
+    <section>
+      <h2>Experiencia laboral</h2>
+
+      <article class="item">
+        <div class="item-head">
+          <p class="item-title">Prácticas ASIR · Desarrollo de Software / Ciberseguridad</p>
+          <p class="item-date">Ene 2026 – Feb 2026</p>
+        </div>
+        <p class="item-org">Imasd Robotics Engineering S.L. · Ontinyent</p>
+        <ul>
+          <li>Revisión de infraestructuras conforme a los requisitos de la directiva NIS2.</li>
+          <li>Auditorías de seguridad orientadas a detectar vulnerabilidades y configuraciones inseguras.</li>
+          <li>Configuración y securización de servicios Nginx, hardening y análisis de riesgos.</li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <p class="item-title">Técnico Informático</p>
+          <p class="item-date">Jun 2025 – Ago 2025</p>
+        </div>
+        <p class="item-org">Formación Informática Desarrollo y Comunicaciones, S.L. · Ontinyent</p>
+        <ul>
+          <li>Soporte IT asignado al Ayuntamiento de Ontinyent mediante empresa externa.</li>
+          <li>Mantenimiento preventivo y correctivo de equipos, con soporte a más de 250 usuarios.</li>
+          <li>Instalación y configuración de impresoras, soporte de hardware y gestión de incidencias.</li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <p class="item-title">Prácticas SMR · Técnico Informático</p>
+          <p class="item-date">Mar 2025 – Jun 2025</p>
+        </div>
+        <p class="item-org">Ayuntamiento de Ontinyent</p>
+        <ul>
+          <li>Mantenimiento preventivo y correctivo del hardware de distintos departamentos municipales.</li>
+          <li>Gestión de incidencias priorizando por impacto y riesgo.</li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <p class="item-title">Camarero · Jefe de sala</p>
+          <p class="item-date">Jun 2022 – Sep 2022</p>
+        </div>
+        <p class="item-org">Guapizza S.L. · Ontinyent</p>
+        <ul>
+          <li>Organización de la sala y liderazgo de un equipo de 5 camareros.</li>
+          <li>Coordinación bajo presión, responsabilidad y atención al cliente.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Formación académica</h2>
+
+      <article class="item">
+        <div class="item-head">
+          <p class="item-title">CFGS · Administración de Sistemas Informáticos en Red (ASIR)</p>
+          <p class="item-date">2025 – Actualidad</p>
+        </div>
+        <p class="item-org">IES Porçons · Ontinyent</p>
+        <p>Administración de infraestructuras IT, redes, servidores, seguridad y servicios en la nube.</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <p class="item-title">CFGM · Sistemas Microinformáticos y Redes (SMR)</p>
+          <p class="item-date">2024 – 2025</p>
+        </div>
+        <p class="item-org">IES l'Estació · Ontinyent</p>
+        <p>Instalación, configuración y mantenimiento de sistemas microinformáticos y redes locales.</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <p class="item-title">Educación Secundaria Obligatoria (ESO)</p>
+          <p class="item-date">2017 – 2020</p>
+        </div>
+        <p class="item-org">Colegio La Concepción · Ontinyent</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Competencias técnicas</h2>
+      <div class="two-col">
+        <div class="skill-block">
+          <strong>Sistemas y redes</strong>
+          <span>Linux, Windows Server, Nginx, Apache, redes locales, AWS EC2</span>
+        </div>
+        <div class="skill-block">
+          <strong>Ciberseguridad</strong>
+          <span>NIS2, auditorías, hardening, análisis de riesgos</span>
+        </div>
+        <div class="skill-block">
+          <strong>Soporte IT</strong>
+          <span>Hardware, software, gestión de incidencias, mantenimiento</span>
+        </div>
+        <div class="skill-block">
+          <strong>Desarrollo</strong>
+          <span>React, TypeScript, Next.js, PHP, MySQL, PostgreSQL, Git</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Idiomas</h2>
+      <div class="langs">
+        <div class="lang"><strong>Español</strong><span>Nativo</span></div>
+        <div class="lang"><strong>Valenciano</strong><span>Nativo</span></div>
+        <div class="lang"><strong>Inglés</strong><span>Nivel B1</span></div>
+      </div>
+    </section>
+
+    <section class="projects">
+      <h2>Proyectos destacados</h2>
+
+      <article class="item">
+        <div class="item-head">
+          <p class="item-title"><a href="https://mascarksas.com" target="_blank" rel="noopener">+Carksas</a></p>
+          <p class="item-date">En producción</p>
+        </div>
+        <p class="item-org">mascarksas.com · React, TypeScript, Vite</p>
+        <p>Web de tienda de fundas y accesorios en Ontinyent, con buscador de compatibilidad y SEO local.</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <p class="item-title"><a href="https://web.ontinyent.es/ProjectesEU/" target="_blank" rel="noopener">Fons Europeus Ontinyent</a></p>
+          <p class="item-date">En producción</p>
+        </div>
+        <p class="item-org">web.ontinyent.es/ProjectesEU · Java/JSP, JavaScript</p>
+        <p>Plataforma oficial del Ayuntamiento de Ontinyent para proyectos de Fondos Europeos (geoportal, bilingüe).</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <p class="item-title"><a href="https://smashgallery.es/" target="_blank" rel="noopener">Smash Gallery</a></p>
+          <p class="item-date">En producción</p>
+        </div>
+        <p class="item-org">smashgallery.es · HTML, CSS, JavaScript</p>
+        <p>Web de restaurante con carta, vinos, alérgenos y reservas online (ES/EN).</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <p class="item-title"><a href="https://xband-onti.pages.dev/" target="_blank" rel="noopener">XBAND-ONTI</a></p>
+          <p class="item-date">En producción</p>
+        </div>
+        <p class="item-org">xband-onti.pages.dev · HTML, CSS, Cloudflare Pages</p>
+        <p>Landing de banda de versiones pop rock para contratar actuaciones en eventos.</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <p class="item-title">NEXUS · SkinDrop · Despliegue LAMP en AWS</p>
+          <p class="item-date">2026</p>
+        </div>
+        <p class="item-org">github.com/Noggs69</p>
+        <p>E-commerce con Stripe/Supabase, marketplace con login Steam y despliegue de aplicación PHP sobre EC2.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Competencias personales</h2>
+      <p>Trabajo en equipo · Liderazgo · Adaptabilidad · Proactividad · Resolución de problemas</p>
+    </section>
+
+    <footer class="cv-foot">
+      Curriculum vitae de Nacho Mollá · Ontinyent, Valencia · Actualizado 2026
+    </footer>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    if (params.has('print')) {
+      window.addEventListener('load', () => setTimeout(() => window.print(), 350));
+    }
+  </script>
+</body>
+</html>
