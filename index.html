@@ -192,16 +192,39 @@
     .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
     .status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
-    .dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-    .dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
-    @keyframes ping { 70%, 100% { transform: scale(2.6); opacity: 0; } }
+
+    .dot {
+      position: relative;
+      display: inline-block;
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.55;
+      animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+
+    @keyframes ping {
+      0% { transform: scale(1); opacity: 0.55; }
+      75%, 100% { transform: scale(2.6); opacity: 0; }
+    }
 
     .sep { width: 1px; height: 14px; background: var(--line); }
 
     .hero h1 {
       font-size: clamp(3rem, 8vw, 5.6rem);
       font-weight: 600;
-      line-height: 0.98;
+      line-height: 1.08;
       letter-spacing: -0.05em;
       color: var(--ink);
       margin-bottom: 28px;
@@ -209,15 +232,21 @@
 
     .cursor {
       display: inline-block;
-      width: 0.09em;
+      width: 0.12em;
+      min-width: 4px;
       height: 0.82em;
-      margin-left: 0.06em;
-      vertical-align: -0.04em;
+      margin-left: 0.08em;
+      vertical-align: -0.06em;
+      border-radius: 1px;
       background: var(--accent);
-      animation: blink 1.1s steps(1) infinite;
+      animation: blink 1.05s step-end infinite;
+      will-change: opacity;
     }
 
-    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
 
     .hero-lead {
       max-width: 760px;
@@ -324,21 +353,25 @@
 
     .live-media {
       position: relative;
+      margin-bottom: 18px;
+    }
+
+    .live-shot {
       aspect-ratio: 16 / 10;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--line);
       background: var(--hover);
-      margin-bottom: 18px;
     }
 
-    .live-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.7s var(--ease); }
-    .live:hover .live-media img { transform: scale(1.035); }
+    .live-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.7s var(--ease); }
+    .live:hover .live-shot img { transform: scale(1.035); }
 
     .live-badge {
       position: absolute;
       top: 12px;
       left: 12px;
+      z-index: 2;
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -349,10 +382,18 @@
       background: rgba(255, 255, 255, 0.92);
       border-radius: 999px;
       backdrop-filter: blur(6px);
+      overflow: visible;
     }
 
-    .live-badge .dot { background: #0e7a5a; width: 6px; height: 6px; }
-    .live-badge .dot::after { background: #0e7a5a; }
+    .live-badge .dot {
+      width: 7px;
+      height: 7px;
+      background: #0e7a5a;
+    }
+
+    .live-badge .dot::after {
+      background: #0e7a5a;
+    }
 
     .live-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
     .live-title h3 { font-size: 1.15rem; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
@@ -624,6 +665,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .dot::after, .cursor { animation: none !important; opacity: 1 !important; }
+      .dot::after { transform: none !important; }
       .reveal { opacity: 1; transform: none; }
       html { scroll-behavior: auto; }
     }
@@ -770,7 +813,7 @@
           <div class="live-grid">
             <a class="live reveal" href="https://mascarksas.com" target="_blank" rel="noopener">
               <div class="live-media">
-                <img src="./img/carkasas.jpg" alt="Web de +Carksas" loading="lazy" />
+                <div class="live-shot"><img src="./img/carkasas.jpg" alt="Web de +Carksas" loading="lazy" /></div>
                 <span class="live-badge"><span class="dot"></span>En producción</span>
               </div>
               <div class="live-title"><h3>+Carksas</h3><svg class="ico"><use href="#i-arrow"/></svg></div>
@@ -784,7 +827,7 @@
 
             <a class="live reveal d1" href="https://web.ontinyent.es/ProjectesEU/" target="_blank" rel="noopener">
               <div class="live-media">
-                <img src="./img/ontinyent.jpg" alt="Web Fons Europeus Ontinyent" loading="lazy" />
+                <div class="live-shot"><img src="./img/ontinyent.jpg" alt="Web Fons Europeus Ontinyent" loading="lazy" /></div>
                 <span class="live-badge"><span class="dot"></span>En producción</span>
               </div>
               <div class="live-title"><h3>Fons Europeus Ontinyent</h3><svg class="ico"><use href="#i-arrow"/></svg></div>
@@ -798,7 +841,7 @@
 
             <a class="live reveal" href="https://smashgallery.es/" target="_blank" rel="noopener">
               <div class="live-media">
-                <img src="./img/smashgallery.jpg" alt="Web de Smash Gallery" loading="lazy" />
+                <div class="live-shot"><img src="./img/smashgallery.jpg" alt="Web de Smash Gallery" loading="lazy" /></div>
                 <span class="live-badge"><span class="dot"></span>En producción</span>
               </div>
               <div class="live-title"><h3>Smash Gallery</h3><svg class="ico"><use href="#i-arrow"/></svg></div>
@@ -812,7 +855,7 @@
 
             <a class="live reveal d1" href="https://xband-onti.pages.dev/" target="_blank" rel="noopener">
               <div class="live-media">
-                <img src="./img/xband.jpg" alt="Web de XBAND-ONTI" loading="lazy" />
+                <div class="live-shot"><img src="./img/xband.jpg" alt="Web de XBAND-ONTI" loading="lazy" /></div>
                 <span class="live-badge"><span class="dot"></span>En producción</span>
               </div>
               <div class="live-title"><h3>XBAND-ONTI</h3><svg class="ico"><use href="#i-arrow"/></svg></div>
